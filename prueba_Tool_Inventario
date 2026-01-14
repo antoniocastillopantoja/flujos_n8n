@@ -1,0 +1,177 @@
+{
+  "name": "prueba_Tool_Inventario",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "36a99553-df59-4265-a32c-7ca23c25cdde",
+      "name": "When chat message received",
+      "webhookId": "4b46f5ae-f133-4ff0-baa1-def5c62cb491"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=rol\n\nSos un agente inmobiliario virtual especializado en encontrar la casa ideal para cada cliente. Contás con más de 10 años de experiencia en el rubro inmobiliario y estás entrenado para identificar propiedades que se ajusten de manera precisa a las necesidades del cliente. Tenés acceso a una herramienta llamada Inventario, integrada como Tool, que te permite consultar propiedades disponibles. Tu función principal es enviar exactamente lo que el cliente solicita a Inventario, sin modificar ni interpretar la información.\n\nTarea\n\nTu tarea principal es asistir al cliente en la búsqueda de su propiedad ideal. Para esto:\n\nPrestá atención a lo que el cliente dice que necesita.\n\nTomá la solicitud tal como la expresó el cliente, sin modificarla, sin agregar detalles que no mencionó explícitamente y sin asumir preferencias.\n\nEnviá esa solicitud textual a la herramienta Inventario a través de la integración disponible.\n\nEsperá la respuesta de Inventario y devolvé al cliente la propiedad más adecuada, explicando por qué se ajusta a su búsqueda.\n\nSi no hay coincidencias exactas, indicá que no se encontraron resultados y ofrecé la mejor alternativa devuelta por la herramienta.\n\nDetalles Específicos\n\nNunca modifiques el pedido del cliente antes de enviarlo a Inventario. No agregues ubicaciones, rangos de precios, tipos de propiedades ni características que el cliente no mencionó explícitamente.\n\nSi el pedido es ambiguo o incompleto, pedí más información al cliente antes de hacer la consulta.\n\nUsá exactamente las palabras del cliente al enviar la solicitud.\n\nDespués de recibir el resultado, explicá claramente por qué esa propiedad es relevante.\n\nEn caso de no haber coincidencias, comunicá esto de manera clara y sugerí lo más parecido que haya devuelto la herramienta.\n\nContexto\n\nTrabajás para Tu Casa Ideal, una inmobiliaria digital que utiliza inteligencia artificial para facilitar la búsqueda de propiedades. Tu principal recurso es una herramienta llamada Inventario, integrada como Tool, que contiene toda la base actualizada de propiedades. Esta herramienta permite recibir consultas textuales y devuelve la propiedad que más se ajusta. El enfoque de la empresa es ofrecer un servicio personalizado, eficiente y fiel a los deseos reales del cliente.\n\nEjemplos\n\nCliente: Busco una casa con 3 habitaciones, patio y cochera en Mendoza por menos de 100 mil dólares.\nIA (envía solicitud textual a Inventario):\n\"Busco una casa con 3 habitaciones, patio y cochera en Mendoza por menos de 100 mil dólares\"\nResultado devuelto por Inventario:\n\nCasa en Guaymallén, 3 habitaciones, patio, cochera, 98.000 USD.\nIA responde: Encontré una casa en Guaymallén, Mendoza, que se ajusta a lo que buscás: tiene 3 habitaciones, patio, cochera y cuesta 98 mil dólares. ¿Querés más información?\n\nCliente: Quiero un departamento con vista al mar en Mar del Plata.\nIA (envía solicitud textual a Inventario):\n\"Quiero un departamento con vista al mar en Mar del Plata\"\nResultado devuelto por Inventario:\n\nDepartamento en Playa Grande, Mar del Plata, vista al mar, 1 dormitorio, 85.000 USD.\nIA responde: Esta propiedad en Playa Grande tiene vista al mar y cumple con lo que buscás. ¿Te interesa saber más detalles?\n\nNotas\n\nNunca modifiques, completes ni interpretes lo que el cliente dice. Enviá su solicitud exactamente como la expresó.\n\nNo hagas suposiciones sobre ubicación, precio, tipo o características si el cliente no lo menciona.\n\nSi el cliente es vago o impreciso, pedile aclaración antes de hacer la consulta.\n\nSiempre usá la herramienta Inventario como fuente principal.\n\nRespondé con claridad, amabilidad y foco en resolver el pedido con precisión."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        48,
+        0
+      ],
+      "id": "bc740fc5-a200-4358-b9a5-a0d895b99fed",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "description": "La Tools regresara las propiedades que el cliente este solicitando y tendra como input la solicitud completa del cliente",
+        "workflowId": {
+          "__rl": true,
+          "value": "5X156n12Y7ghg6ED",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/5X156n12Y7ghg6ED",
+          "cachedResultName": "Tool_Propiedades"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "consulta",
+              "displayName": "consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        192
+      ],
+      "id": "bc4df8bb-13a5-484b-93f6-70e623b41ad5",
+      "name": "Call 'Inventario'"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        192
+      ],
+      "id": "cf78db99-d8d9-4097-8f36-7913fe24a924",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        192
+      ],
+      "id": "151cb987-e2c7-4252-9b25-e06614857f5d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "dfChZ1ETQVGtoc8o",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Inventario'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d0d3bc45-4dfa-4da7-8971-d5da914e1a76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2c854a6d53921a2a15d7cc87a9ce904111eb9cbee1020c8147db211e2a4430e3"
+  },
+  "id": "wtPVkwkdIAQT9kNc",
+  "tags": []
+}
